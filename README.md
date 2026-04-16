@@ -25,7 +25,7 @@ Query → T5 Query Rewriting → BM25 (First-stage Retrieval) → MonoT5 Re-rank
 - Python
 - BM25 (rank_bm25)
 - MonoT5 (Hugging Face Transformers)
-- SQLite (inverted index)
+- T5 Query Rewriting
 - NLTK
 - Pandas
 
@@ -39,27 +39,24 @@ MS MARCO Passage Ranking dataset (8.8M passages) — available at [microsoft.git
 
 | File | Description |
 |------|-------------|
-| `G1.py` | Full retrieval pipeline with BM25 + inverted index |
-| `G1_Group1.py` | Group submission version |
-| `new_bm25.py` | Optimized BM25 implementation |
-| `draft.ipynb` | Exploration and experimentation notebook |
+| `Baseline Code.py` | BM25 baseline retrieval implementation |
+| `Advanced Method Code.py` | Full pipeline — BM25 + MonoT5 re-ranking |
+| `Query ReWriting.py` | T5-based query rewriting for conversational context |
 | `queries_train.csv` | Training queries |
+| `TREC_RUNFILE.txt` | TREC-format evaluation output |
 | `Final_DAT640___Group_1.pdf` | Full project report |
-| `assignments/` | Individual coursework assignments (A1–A4) |
-
-## Assignments
-
-The `assignments/` folder contains coursework building toward the final pipeline:
-
-- **A1**: Indexing and basic retrieval
-- **A2**: Inverted index with SQLite
-- **A3**: Re-ranking and evaluation
-- **A4**: Final pipeline integration
 
 ## How to Run
 
 ```bash
-pip install rank-bm25 transformers torch pandas nltk sqlitedict
+pip install rank-bm25 transformers torch pandas nltk
 
-python G1.py
+# Run baseline
+python "Baseline Code.py"
+
+# Run full pipeline with re-ranking
+python "Advanced Method Code.py"
+
+# Run query rewriting
+python "Query ReWriting.py"
 ```

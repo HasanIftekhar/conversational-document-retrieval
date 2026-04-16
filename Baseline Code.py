@@ -26,9 +26,6 @@ import requests  # HTTP library for sending HTTP requests
 from sqlitedict import SqliteDict  # Library for storing a dictionary in an SQLite database
 
 
-# In[78]:
-
-
 # Download the NLTK stopwords
 nltk.download("stopwords")
 STOPWORDS = set(nltk.corpus.stopwords.words("english"))  # Load English stopwords
@@ -50,9 +47,6 @@ def preprocess(doc):
     ]
 
 
-# In[79]:
-
-
 # Define a function to read the dataset
 def dataset():
     # Path to your collection.tsv file
@@ -64,12 +58,8 @@ def dataset():
     return collection_df
 
 
-# In[80]:
 
-
-print("READING DATASET")
 dataset = dataset()
-print("FINISHED READING DATASET\n")
 
 tokenized_corpus=[]
 for passage_id, passage_text in zip(dataset['PassageID'], dataset['PassageText']):
@@ -77,10 +67,7 @@ for passage_id, passage_text in zip(dataset['PassageID'], dataset['PassageText']
     
     tokenized_corpus.append(passage_text)
     
-#print(tokenized_corpus)
-print("RUNNING BM25 API")
 bm25 = BM25Okapi(tokenized_corpus)
-print("Completed BM25 API\n")
 
 
 # In[81]:
@@ -98,15 +85,12 @@ for qid, query in zip(df_queries_train["qid"], df_queries_train["query"]):
     countee+=1
     preprocessed_query = preprocess(query)  # Preprocess the query text
 
-    print("BM25 SCORING STARTING")
     doc_scores = bm25.get_scores(preprocessed_query)
     sorted_indices = np.argsort(doc_scores)[::-1]
     arr_sorted = doc_scores[sorted_indices]
-    print("ScorIng Complete")
 
     first_1000_only=1
     with open(filename, 'a+') as file:
-        print("Writing in to text file\n")
         count = 1
         for doc_ID, bm25_score in zip(sorted_indices,arr_sorted):
             file.write(str(qid) + " " + "Q0" + " " + str(doc_ID) + " " + str(count) + " " + str(bm25_score) + " " + "BM25" + '\n')  # Write results to an output file
@@ -117,6 +101,4 @@ for qid, query in zip(df_queries_train["qid"], df_queries_train["query"]):
             first_1000_only+=1
             
             count += 1
-
-print("Code ran successfully")  # Print a success message
 
