@@ -62,4 +62,6 @@ pip install -r requirements.txt
 python "Baseline Code.py"
 ```
 
+> **Note on `pygaggle`:** The MonoT5 re-ranker depends on `castorini/pygaggle`, which is not in `requirements.txt` because it requires a manual Git clone and is only practical in a Colab/GPU environment. See `Advanced Method Code.py` for the full install steps.
+
 > For the full MonoT5 pipeline, use Colab with GPU for reasonable performance.
