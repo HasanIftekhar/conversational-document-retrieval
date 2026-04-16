@@ -23,9 +23,10 @@ Query → T5 Query Rewriting → BM25 (First-stage Retrieval) → MonoT5 Re-rank
 ## Tech Stack
 
 - Python
-- BM25 (rank_bm25)
-- MonoT5 (Hugging Face Transformers)
-- T5 Query Rewriting
+- BM25 (`rank_bm25`)
+- MonoT5 (Hugging Face Transformers — `castorini/pygaggle`)
+- T5 Query Rewriting (`castorini/t5-base-canard`)
+- SQLite (inverted index)
 - NLTK
 - Pandas
 
@@ -48,15 +49,17 @@ MS MARCO Passage Ranking dataset (8.8M passages) — available at [microsoft.git
 
 ## How to Run
 
+> **Note:** `Advanced Method Code.py` and `Query ReWriting.py` were developed in **Google Colab** and contain Colab-specific commands (e.g., `pip install`, `drive.mount`). They are best run in a Colab environment.
+
+### Option 1 — Google Colab (Recommended)
+
+Upload the `.py` files to Google Colab, mount your Drive with the dataset, and run cell by cell.
+
+### Option 2 — Local (Baseline only)
+
 ```bash
-pip install rank-bm25 transformers torch pandas nltk
-
-# Run baseline
+pip install -r requirements.txt
 python "Baseline Code.py"
-
-# Run full pipeline with re-ranking
-python "Advanced Method Code.py"
-
-# Run query rewriting
-python "Query ReWriting.py"
 ```
+
+> For the full MonoT5 pipeline, use Colab with GPU for reasonable performance.
