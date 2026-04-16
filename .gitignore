@@ -1,0 +1,8 @@
+collection.tsv
+*.tsv
+*.bin
+*.zip
+__pycache__/
+*.pyc
+*.sqlite
+.ipynb_checkpoints/
